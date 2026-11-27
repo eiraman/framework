@@ -20,8 +20,8 @@ Planned content, from the split of specification 0.3 into Guide, extended framew
 | `levels/` | Applicability levels 0–2 in detail: requirements, evidence, step-up and automatic step-down | Security, with Privacy and Legal & Compliance |
 | `templates/` | Document templates used by Waves and Work Packages | Owning working group |
 | `gate/` | The gate checklist and its exclusion criteria | Legal & Compliance, with Privacy |
-| `seniority/` | The Digital Seniority map explained for each tool, and the local engine (Gemma 4, to be qualified) next to the cloud engines | DevSecOps & Tooling |
-| `guidance/` | **Draft:** the suggested values for the rules whose value the mandate sets (`VALUES.md`) and the Guidance for the test bench: baseline, pilots, indicators, repetitions, limits (`BENCH.md`) | Steward, until the owning working groups are formed |
+| `seniority/` | The Digital Seniority map explained for each tool, and the local engines (Qwen3.6 and Gemma 4, to be qualified, configurations of SD1) next to the cloud engines | DevSecOps & Tooling |
+| `guidance/` | **Draft (0.4.0, local candidate against Guide rc.7):** the suggested values for the rules whose value the mandate sets, the pyramid, review by samples and the agent dialect included (`VALUES.md`), and the Guidance for the test bench: baseline, arms, pilots, indicators, repetitions, limits (`BENCH.md`) | Steward, until the owning working groups are formed |
 
 The Guide is in the [`guide`](https://github.com/eiraman/guide) repository and decides in case of
 conflict. Changes that would alter the Guide need a Guide RFC (GOVERNANCE §2).

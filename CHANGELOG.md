@@ -12,6 +12,73 @@ release states the version of the Eiraman Guide it is written against.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-27
+
+Written against: Eiraman Guide 1.0.0-rc.7 (local candidate, RFC 0007), for the whole release. Local candidate,
+not released.
+Scope: Change Request CR-033 (decisions D11-D23, principles PR-11 and PR-12). Version bump: MINOR, new Guidance
+values and a new arm of the bench are added; one suggested value is replaced (VERSIONING §2.1). The pages stay
+Guidance: they add no obligation.
+
+Depends on: Guide 1.0.0-rc.7 (candidate) and role-profiles 0.12.0 (map `_seniority/seniority.json` 0.3.0) of the Digital Seniority map (candidate),
+which carry the same values in the field `valori_indicativi`.
+
+### Added
+
+- `guidance/VALUES.md`: new values for the rules of RFC 0007.
+  - Cap on model promotions: 5% of the runs per cycle (§7.1).
+  - Threshold of the cost of errors in tokens: 50% over at least 3 runs of the same type of task (§7.1).
+  - Review by samples with switching rules: normal 10%; tightened 100% after 2 rejected samples out of 5;
+    back to normal after 5 accepted; reduced 2% with stable quality; risk class always 100% on a different
+    model; review work units at most 10% of execution work units; ISO 2859-1 thresholds to be verified on the
+    edition in force (§6).
+  - Rate of the machine hour of the local engine, set in the mandate, no suggested value.
+  - Eiraman Wire 0.2 caps: 800 characters per field, 4,000 per message, with a pointer to the registry (§12).
+  - Agent context: short contexts and hand-over by reference, with the data of the feasibility test of 27
+    November 2026 (tokens re-read about 95%; words in excess 31%).
+  - A note that time is no longer an indicator for Digital Seniority (PR-11); E5 stays for the commitments
+    made to people.
+- `guidance/VALUES.md`, "Promotion": the order of promotion (input and environment, refusal, depth, repeats
+  with an oracle up to the economic break-even, capability confirmed by two failures of different kinds, risk
+  class at once).
+- `guidance/VALUES.md`, "Not carried": two items (the SD3 fallback of decision D4, and the two failed attempts).
+- `guidance/VALUES.md`, "Open points": qualification of Wire, ISO 2859-1 thresholds, User Persona tasks T01-T03
+  on the local engine.
+- `guidance/BENCH.md`: arm **D** in "Configurations compared"; indicators C5 (tokens re-read per accepted
+  increment), C6 (cost of review), L1 (share of work by level), L2 (model promotion rate and causes), L3
+  (sampling outcomes and switching) and X1 (external failure, the guide indicator of D); hypothesis H8 (R3 of
+  D lower than that of A by at least 50% with no increase of external failure, to be recorded before the
+  campaign); new section "Qualification of Eiraman Wire"; in "Status of the bench", the feasibility test of 27
+  November 2026 with its limit (3 samples, 24 questions, 4 pilots; not a measure of the bench); two open points.
+
+### Changed
+
+- `guidance/VALUES.md`: "Written against" moves to Guide 1.0.0-rc.7 (local candidate). Version 0.4.0.
+- `guidance/VALUES.md`, fallback row: the suggested value is now "the level of the role" (Guide §7.1), not SD3
+  with the SD4 exception. Decision D4 is replaced by CR-033.
+- `guidance/VALUES.md`, "Local engine": by D16 the qualified local engine is a configuration of SD1 (SD2 only
+  after the bench), qualified by class of task; the engines and the declaration are those of
+  `motori-locali.json` 0.2.0 (it was Gemma 4 dense, 0.1.0). The maximum inputs are unchanged.
+- `guidance/VALUES.md`, "Open points": the points on the qualification thresholds are merged with the new
+  ones; the share of tasks outside the catalogue is joined by the cost of errors and the promotion rate as
+  evidence for revising the values.
+- `guidance/BENCH.md`: "Written against" moves to Guide 1.0.0-rc.7 (local candidate). Version 0.4.0.
+- `guidance/BENCH.md`, "The baseline today": "high tier" and "middle tier" become "most capable model" and
+  "middle model", because the role tiers of §7 are now a pyramid.
+- `guidance/BENCH.md`, "Open points": the baseline tiers become baseline models; the note that D is not yet
+  recorded is added.
+- `README.md`: version of the pages and the description of the `seniority/` and `guidance/` rows.
+
+### Removed
+
+- `guidance/VALUES.md`: the suggested fallback value SD3 with the SD4 exception (decision D4).
+- `guidance/VALUES.md`: "Attempts before promotion" (two failed attempts), replaced by "Promotion".
+- `guidance/VALUES.md`: the reference to the fields `fallback`, `fallback_indicativo` and
+  `fallback_eccezione` of the Digital Seniority map.
+- `guidance/VALUES.md`: the single local engine Gemma 4 dense, replaced by the declaration of
+  `motori-locali.json` 0.2.0, and the open point on the tested value of the maximum input in its old form.
+- `guidance/BENCH.md`: the "Baseline tiers" wording of the open point.
+
 ## [0.3.0] - 2026-11-27
 
 Written against: Eiraman Guide 1.0.0-rc.6 (candidate), for the whole release.

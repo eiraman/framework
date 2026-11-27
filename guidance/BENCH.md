@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Guidance for the test bench
 
-Written against: Eiraman Guide 1.0.0-rc.6. Status: **draft**, proposed by the Steward until the working
+Version 0.4.0. Written against: Eiraman Guide 1.0.0-rc.7 (local candidate, RFC 0007, not released). Status: **draft**, proposed by the Steward until the working
 groups that own these values are formed. This page is **not measured**: no measurement campaign has been
 completed (see [Status of the bench](#status-of-the-bench)).
 
@@ -30,6 +30,7 @@ measurement never sees them. This page describes the parameters, not the content
 - [Cycles of an application](#cycles-of-an-application)
 - [Roles on the bench](#roles-on-the-bench)
 - [Indicators](#indicators)
+- [Qualification of Eiraman Wire](#qualification-of-eiraman-wire)
 - [Cost of realignment and the two doors](#cost-of-realignment-and-the-two-doors)
 - [What counts as the same result](#what-counts-as-the-same-result)
 - [Repetitions and uncertainty](#repetitions-and-uncertainty)
@@ -47,12 +48,13 @@ Guide §15 defines the baseline as the simplest configuration without the method
 Digital Seniority suited to design and one at a lower one suited to implementation, with no AI Coordinator,
 no reviewer and a single candidate. The Guide names no provider or model: it leaves the levels and the
 models of the baseline to the Extended Framework (§15, "Measuring the method") and the mapping of levels to
-engines to the Tools (§7); this page names them for that reason: the designer at the high tier (Opus), the
-builder at the middle tier (Sonnet).
+engines to the Tools (§7); this page names them for that reason: the designer on the most capable model
+(Opus), the builder on the middle one (Sonnet). These names refer to the capability of the model, not to the
+role tiers of the pyramid in Guide §7.
 
-- **High tier, today:** Opus (`claude-opus-5-5`, high reasoning). It talks with the simulated Human Manager and
+- **Most capable model, today:** Opus (`claude-opus-5-5`, high reasoning). It talks with the simulated Human Manager and
   designs: it writes what the second agent needs to build, how, and how it is checked. It writes no code.
-- **Middle tier, today:** Sonnet (`claude-sonnet-5-5`, medium reasoning). It builds the whole delivery. It may
+- **Middle model, today:** Sonnet (`claude-sonnet-5-5`, medium reasoning). It builds the whole delivery. It may
   ask the designer at most three questions.
 - **Fixed instructions.** They say only who does what, how to talk with the Human Manager and what to deliver:
   the designer talks and designs; one second agent builds; there is no review, and once the builder declares
@@ -80,8 +82,10 @@ All configurations receive the same request and talk with the same simulated Hum
 | **CE−x** | Eiraman without one rule | As CE, with a single mechanism removed; it is the test of the first half of [Consequences](#consequences) |
 | **CE′** | Previous version | The last measured version |
 | **CB×n** | The pair at equal spend | The pair starts again until it has used the budget of CE |
+| **D** | Configuration of RFC 0007 | CE with the Digital Seniority pyramid (the base does most of the work on small engines with low reasoning), the Interpreter as the only channel to the Human Manager, review by samples, promotion as a rare exception and Eiraman Wire for the messages between agents (local candidate, not released) |
 
-Source: design document of the bench, "Che cosa si confronta".
+Arm D is compared with arm A, which is CE′ for this campaign (rc.6 with registry 0.11.1), and with CB. It needs the
+same pilots, models and repetitions. Source: design document of the bench, "Che cosa si confronta"; CR-033 (RFC 0007) for D.
 
 ## Test applications
 
@@ -238,14 +242,43 @@ registers) or **judged** (a model reads a text). No indicator needs a person dur
 | T1 | Time of the cycle, from the Manager's message to the delivery, waiting for answers excluded | Automatic |
 | C1, C2, C3 | Tokens by type, model and role; cost (tokens by the price list, with date and rate); cost per successful cycle | Automatic |
 | C4 | Governance share: cost of the governance roles over the total | Automatic |
+| C5 | Tokens re-read from the cache per accepted increment | Automatic |
+| C6 | Cost of review as its own line: tokens of review over tokens of execution (the Guide records it apart, §6) | Automatic |
+| L1 | Share of work by level (runs and tokens by SD level) | Automatic |
+| L2 | Model promotion rate (share of runs) and the recorded causes of failure (input, environment, refusal, depth, capability) | Automatic |
+| L3 | Sampling outcomes: samples taken, accepted and rejected, and the switches between normal, tightened and reduced | Automatic |
+| X1 | **External failure:** defects found after closure and Faults. It is the guide indicator of arm D: no saving counts if it grows | Judged |
 | G1, G2, G3 | Questions to the Human Manager; attention asked (words read, at 200 per minute); refusals by the Manager | Automatic |
 
 **Questions and needs that emerged** are reported but read neither as a merit nor as a demerit: they enter the
 cost through the attention asked of the Human Manager. Eiraman delegates to the AI the choices that were not
 communicated, so a configuration is not rewarded for questioning the Human Manager more.
 
+**Arm D.** The primary indicator stays R3. External failure (X1) guides the reading of D: a lower cost with
+more defects after closure is not an improvement. The other new indicators explain where the cost goes
+(tokens re-read, share of work by level, promotions, sampling, review). Guide §7 takes time out of the choices
+of Digital Seniority (PR-11); the bench keeps time (T1, and its part in R3) because it measures what the
+Human Manager waits for.
+
 Sources: design document of the bench (section on indicators, with the main indicators and the note on
-questions); working copy of specification 0.3, §12, rule B5 and rule B12 (governance share in real projects).
+questions); CR-033 (RFC 0007) for the indicators of arm D; working copy of specification 0.3, §12, rule B5 and rule B12 (governance share in real projects).
+
+## Qualification of Eiraman Wire
+
+Eiraman Wire (the agent dialect of Guide §12, in the Role Profile registry) is qualified on the bench with
+questions of known answer, as in its first feasibility test:
+
+- real messages between agents, in the original and in Wire, with the questions of each written by an agent
+  independent of the one that converted them;
+- the reader is Haiku with low reasoning, which is the weakest reader the pilots use, and reads one message
+  only;
+- tokens are measured with the real tokenizer;
+- thresholds fixed **before** the test: **no error on obligations and prohibitions**; comprehension equal to
+  that of the originals; a reduction of tokens on a sample of real exchanges between the AI Coordinator and
+  its sub-agents. Their values are for the owners of the dialect to set.
+
+A symbol enters the dialect only if it costs fewer tokens than the word it replaces and is read correctly in
+such a test. The first test is reported in [Status of the bench](#status-of-the-bench).
 
 ## Cost of realignment and the two doors
 
@@ -320,10 +353,13 @@ campaign as they were drawn:
 | H5 | The cost of governance stays below 30% | Threshold | C4 | none | CE |
 | H6 | At equal spend, Eiraman gets more accepted than the pair that repeats | Improves | A1 | none | CE against CB×n |
 | H7 | The new version does not get worse than the previous one | Does not get worse | A1 | Margin: 5 points | CE against CE′ |
+| H8 | The configuration of RFC 0007 reaches the right application at a lower cost | Improves | R3 | R3 of D lower than that of A (CE′, rc.6) by at least **50%**; external failure (X1) not increased | D against CE′ |
 
 If a hypothesis is not demonstrated its outcome is reported and nothing else is drawn from it. The pair is
 indicated as the cheaper choice only under the conditions of [What counts as the same result](#what-counts-as-the-same-result).
-These hypotheses were drawn up before any campaign and have not been run as a campaign.
+These hypotheses were drawn up before any campaign and have not been run as a campaign. H8 is **to be
+recorded before the campaign** with its margin on X1, its number of repetitions and its models; until then it
+is a proposal (CR-033). Arm A of H8 is CE′, the version of rc.6 with registry 0.11.1.
 
 Source: design document of the bench (section on the hypotheses of the first campaign); working copy of
 specification 0.3, §12, rule B8.
@@ -420,7 +456,24 @@ already run: the baseline in six runs (`cb-a1-002`, `cb-a2-002`, `cb-a3-002`, `c
 the three kit versions, not for the third); and Eiraman with the Security Officer in blocking mode on A1-A6,
 where a delivery of cycle 1 is archived only for A1, A2 and A3 (second runs) and for A4, A5 and A6 only the
 register of the simulated Manager is kept (with the tokens at the stop for A4). The four informal pilots of the morning of 27 November are not valid as a
-measure. Guide 1.0.0-rc.6 declares itself "not measured" in its status (§15, "Measuring the method"), and so does this page.
+measure. Guide 1.0.0-rc.6 declares itself "not measured" in its status (§15, "Measuring the method"); the candidate rc.7 and
+this page are not measured either.
+
+**Feasibility test of 27 November 2026 (Eiraman Wire 0.1 and use of tokens).** It is a feasibility test, not a
+measure of the bench: **3 samples, 24 questions and 4 pilot runs**, with no repetitions and no confidence
+interval. The pilots are the informal ones of the morning (rc.5), not valid as a measure.
+
+- Wire 0.1 saved **8.6%** of the tokens on three real messages between agents (+0.6%, -10.6% and -12.1%). Haiku
+  with low reasoning answered 24 of 24 questions on the originals and **23 of 24** on Wire. The error was a
+  prohibition written with a symbol (`!!`) and read as its opposite. Wire 0.2 therefore writes obligations
+  and prohibitions in words.
+- In the four pilot runs, the tokens re-read from the cache were about **95%** of the total. The messages between agents
+  were almost absent: the AI Coordinator did nearly all the work alone.
+- On 34 texts written by agents (9,388 words), **31%** of the words were in excess: 32% in texts for people
+  and 22% in texts for agents. About half of the excess is removed by writing rules and half by rules on what
+  to send.
+
+These figures set the hypotheses of arm D and the caps of Wire 0.2; they do not demonstrate them.
 
 Sources: Test Board of the bench (state of the pilots and of the rounds at 27 November 2026); launch procedure
 of the prepared round; design document of the bench (state).
@@ -428,7 +481,7 @@ of the prepared round; design document of the bench (state).
 ## Open points
 
 - **The simulated Human Manager runs on a baseline model.** Today the simulated Human Manager is Sonnet, which
-  is also the middle tier of the baseline; the decision was taken so that a model that is too capable does not
+  is also the middle model of the baseline; the decision was taken so that a model that is too capable does not
   condition the pilots (earlier rounds used Fable 5.2). The Guide asks that an indicator a model judges follows K1
   (§6), that is, a judge that is not one of the models in the contest, and the design document asks the
   same of the simulated Manager. Both are open: the difference with the earlier rounds has to be declared in every comparison, and the
@@ -442,8 +495,11 @@ of the prepared round; design document of the bench (state).
   validated (A2), one can be tested (A1), two can be tested with a reserve (A5, A6), one is suspended (A3),
   one is calibrated without independent review (A4) and one has never been run (A7). How many valid
   applications, in how many classes, a campaign needs is not set.
-- **Baseline tiers and Digital Seniority levels.** The mapping of the baseline tiers to Digital Seniority
-  levels is not yet set: the sources name the models, not the levels.
+- **Baseline models and Digital Seniority levels.** The mapping of the baseline models to Digital Seniority
+  levels is not yet set: the sources name the models, not the levels. In the pyramid of RFC 0007 the base runs on
+  small engines, so the baseline pair is not a level of it.
+- **Arm D is not yet recorded.** H8 (margin on external failure, repetitions, models) and the qualification
+  thresholds of Wire are to be fixed before the campaign.
 - **Time ceiling: 60 or 120 minutes per cycle.** See [Limits of time and cost](#limits-of-time-and-cost).
 - **JavaScript: rule for A3 against rule for A6.** The tool that opens pages for the testers does not run
   JavaScript, which suspends the test of A3. The IT rules of the pilots do not say whether a product may use
