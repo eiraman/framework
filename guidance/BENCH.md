@@ -393,13 +393,13 @@ campaign as they were drawn:
 | H5 | The cost of governance stays below 30% | Threshold | C4 | none | CE |
 | H6 | At equal spend, Eiraman gets more accepted than the pair that repeats | Improves | A1 | none | CE against CB×n |
 | H7 | The new version does not get worse than the previous one | Does not get worse | A1 | Margin: 5 points | CE against CE′ |
-| H8 | The configuration of Guide rc.7 (RFC 0007 and RFC 0008) reaches the right application at a lower cost | Improves | R3 | R3 of D lower than that of A (CE′, rc.6) by at least **50%**; external failure (X1) not increased | D against CE′ |
+| H8 | The configuration of Guide rc.7 (RFC 0007 and RFC 0008) reaches the right application at a lower cost | Improves | R3 | R3 of D lower than that of A (CE′, rc.6); the margin of **50%** is a proposal of the maintainers, to be recorded before the campaign; external failure (X1) not increased | D against CE′ |
 
 If a hypothesis is not demonstrated its outcome is reported and nothing else is drawn from it. The pair is
 indicated as the cheaper choice only under the conditions of [What counts as the same result](#what-counts-as-the-same-result).
 These hypotheses were drawn up before any campaign and have not been run as a campaign. H8 is **to be
 recorded before the campaign** with its margin on X1, its number of repetitions and its models; until then it
-is a proposal (CR-033, CR-041). Arm A of H8 is CE′, the version of rc.6 with registry 0.11.1.
+is a proposal (CR-033, CR-041); the 50% margin, the margin on X1, the repetitions and the models are all proposals until then. Arm A of H8 is CE′, the version of rc.6 with registry 0.11.1.
 
 Source: design document of the bench (section on the hypotheses of the first campaign); working copy of
 specification 0.3, §12, rule B8.
@@ -505,13 +505,13 @@ kit](#informal-pilots-of-the-candidate-kit-27-and-28-november-2026); it is not a
 measure of the bench: **3 samples, 24 questions and 4 pilot runs**, with no repetitions and no confidence
 interval. The pilots are the informal ones of the morning (rc.5), not valid as a measure.
 
-- Wire 0.1 saved **8.6%** of the tokens on three real messages between agents (+0.6%, -10.6% and -12.1%). Haiku
+- Wire 0.1 saved **8.6%** of the tokens on three real messages between agents. Haiku
   with low reasoning answered 24 of 24 questions on the originals and **23 of 24** on Wire. The error was a
   prohibition written with a symbol (`!!`) and read as its opposite. Wire 0.2 therefore writes obligations
   and prohibitions in words.
 - In the four pilot runs, the tokens re-read from the cache were about **95%** of the total. The messages between agents
   were almost absent: the AI Coordinator did nearly all the work alone.
-- On 34 texts written by agents (9,388 words), **31%** of the words were in excess: 32% in texts for people
+- On the texts written by agents in the pilots, **31%** of the words were in excess: 32% in texts for people
   and 22% in texts for agents. About half of the excess is removed by writing rules and half by rules on what
   to send.
 

@@ -12,7 +12,7 @@ release states the version of the Eiraman Guide it is written against.
 
 ## [Unreleased]
 
-## [0.4.0] - 2026-11-27
+## [0.4.0] - 2026-11-28
 
 Written against: The Eiraman Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008), for the whole release. Local candidate,
 not released.
@@ -21,8 +21,8 @@ alignment to the final text of the Guide rc.7; decisions D-041-H and D-041-I). V
 values and a new arm of the bench are added; one suggested value is replaced (VERSIONING §2.1). The pages stay
 Guidance: they add no obligation.
 
-Depends on: The Eiraman Guide 1.0.0-rc.7 and role-profiles 0.12.0 (candidate `bd21d9a`; map
-`_seniority/seniority.json` 0.5.1, local engines `motori-locali.json` 0.2.0, dialect `wire.json` 0.5.2), which
+Depends on: The Eiraman Guide 1.0.0-rc.7 and role-profiles 0.12.0 (candidate `0a6d51b`; map
+`_seniority/seniority.json` 0.5.2, local engines `motori-locali.json` 0.2.0, dialect `wire.json` 0.5.2), which
 carry the same values in the field `valori_indicativi`. Status: not measured (Guide §15).
 
 ### Added
@@ -74,8 +74,8 @@ carry the same values in the field `valori_indicativi`. Status: not measured (Gu
   the method are replaced by the Guide sections (§2 "Four differences between people and machines", §7), because
   the Guide does not cite them; every Guide section and label cited in the two pages was checked against the
   text of rc.7 and exists.
-- `guidance/BENCH.md`, arm D: the Interpreter becomes the AI Manager, and D is the configuration of RFC 0007
-  and RFC 0008; arm A of H8 stays rc.6 with registry 0.11.1.
+- `guidance/BENCH.md`, arm D: the configuration is now that of Guide rc.7 (RFC 0007 and RFC 0008, with the AI Manager
+  as the only channel to the Human Manager); in 0.3.0 the page had no arm D. Arm A of H8 stays rc.6 with registry 0.11.1.
 - `guidance/VALUES.md`, "Local engine": two dense engines are listed in the registry only as test arms of the
   bench, at SD2.
 - `guidance/VALUES.md`: "Written against" moves to The Eiraman Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008). Version 0.4.0.

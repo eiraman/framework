@@ -27,13 +27,13 @@ own page, [BENCH.md](BENCH.md).
 | §6, K6, minimum margin | The margin over a single executor below which the type returns to a single executor | No suggested value yet | — |
 | §5, E6 Measurement, sample size | How many decisions the process reviewer examines: reserved decisions for under-escalation, Do escalations for over-escalation | No suggested value yet; see the note below | — |
 | §5, E6 Measurement, confidence level | The confidence level of the interval the process reviewer reports | No suggested value yet; see the note below | — |
-| §7.1, Promotion and reduction | The share of runs per cycle that model promotions reach; it is context of the first law of the AI Manager, not a limit on its decisions | **5%** of the runs per cycle | RFC 0007, Impact ("Guidance gives ... 5% of runs per cycle"); registry `_seniority/seniority.json` 0.5.1, `valori_indicativi.tetto_promozioni` |
-| §7.1, Raising the level of a role; Cost of errors | The threshold of the cost of errors in tokens above which the AI Coordinator records an open choice for the AI Manager, which may raise the level of a role by one step | **50%** of the tokens of the type of task, over at least **3 runs** of the same type of task | RFC 0007, Impact ("50% over three runs"); registry `valori_indicativi.soglia_costo_errori` |
-| §6, Review by samples | The share of the Work Packages outside the risk class that is reviewed, and the switching rules | Normal **10%**; see [Review by samples](#review-by-samples) | RFC 0007, Impact (ISO 2859-1 plans); registry `valori_indicativi.campionamento` |
+| §7.1, Promotion and reduction | The share of runs per cycle that model promotions reach; it is context of the first law of the AI Manager, not a limit on its decisions | **5%** of the runs per cycle | Decision D23 of the Scope Management register (CR-033, 27 November 2026); RFC 0007, Impact. The registry carries the same value (`valori_indicativi`) |
+| §7.1, Raising the level of a role; Cost of errors | The threshold of the cost of errors in tokens above which the AI Coordinator records an open choice for the AI Manager, which may raise the level of a role by one step | **50%** of the tokens of the type of task, over at least **3 runs** of the same type of task | Decisions D17 (without the part on time) and D23 of the Scope Management register (CR-033); RFC 0007, Impact. The registry carries the same value |
+| §6, Review by samples | The share of the Work Packages outside the risk class that is reviewed, and the switching rules | Normal **10%**; see [Review by samples](#review-by-samples) | Decision D22 of the Scope Management register (CR-033); RFC 0007, Impact (ISO 2859-1 plans). The registry carries the same values |
 | §7, Unit Cost; §7.1, Cost per level | The rate of a machine hour of a local engine | Set in the mandate; no suggested value | Registry `valori_indicativi.ora_macchina_locale` |
 | §12, Messages between agents | The caps on the length of a message in the agent dialect | **800 characters** per field (**2,400** for the field `IN`), **4,000** per message (Eiraman Wire 0.2) | Registry `_dialetto/wire.json` 0.5.2, `limiti` |
 | §12, Messages between agents; §7, Agentic Scrum | The context of an agent and the hand-over between agents | Short contexts; hand-over by reference, not by copy | RFC 0007, Motivation (where tokens go) |
-| RFC 0008, left to Guidance (§2, "Four differences between people and machines") | The context of the AI Coordinator above which it asks the AI Manager to restart it | **150,000 tokens**, changed in the project by the AI Manager (`limiti.soglia_contesto`) | Registry `controllore/tools/passo.py` 0.8.4 (`SOGLIA_CONTESTO`), `controllore/CHANGELOG.md` 0.17.5 |
+| RFC 0008: left to the registry and Guidance | The context of the AI Coordinator above which it asks the AI Manager to restart it | **150,000 tokens**, changed in the project by the AI Manager (`limiti.soglia_contesto`) | Registry `controllore/tools/passo.py` 0.8.4 (`SOGLIA_CONTESTO`), `controllore/CHANGELOG.md` 0.17.5 |
 | §8, Question round | The number of questions of the round that reach the Human Manager | No suggested value for the round; **5 questions per message** by default in the registry tools (`limiti.domande_per_messaggio`) | Registry `controllore/tools/passo.py` 0.8.4 (`LIMITE_DOMANDE`) |
 
 The fallback is the level of the role in the Digital Seniority map of the Role Profile registry
@@ -160,8 +160,8 @@ Mechanism: Guide §7.1, "Promotion and reduction" (the mandate sets the share of
 promotions reach, as context of the first law; the attempts allowed by the Work Package record, §9, still
 apply). The earlier value, two failed attempts before the next level, comes from specification 0.3 §4 bis and
 is not carried (see below). The steps of reasoning and of engine are in the registry
-(`_seniority/seniority.json` 0.5.1, field `scala`; causes of failure in `diagnosi`). Source: RFC 0007, Impact;
-RFC 0008 for the decision by the AI Manager; registry `valori_indicativi.tetto_promozioni`.
+(`_seniority/seniority.json` 0.5.2, field `scala`; causes of failure in `diagnosi`). Source: RFC 0007, Impact;
+RFC 0008 for the decision by the AI Manager; decision D23 (Scope Management register, CR-033).
 
 ### Cost of errors in tokens
 
@@ -169,7 +169,7 @@ RFC 0008 for the decision by the AI Manager; registry `valori_indicativi.tetto_p
 errors of a role exceeds it and the recorded cause is not the input, the AI Coordinator records the indicator
 and an open choice for the AI Manager, which may raise the level of the role by one step as a two-way door and
 reports it in the Manager View. Mechanism: Guide §7.1, "Cost of errors" and "Raising the level of a role".
-Source: RFC 0007, Impact; registry `valori_indicativi.soglia_costo_errori`.
+Source: decisions D17 and D23 (Scope Management register, CR-033); RFC 0007, Impact.
 
 ### Review by samples
 
@@ -183,8 +183,7 @@ Source: RFC 0007, Impact; registry `valori_indicativi.soglia_costo_errori`.
 The thresholds come from the switching rules of ISO 2859-1 and must be **verified on the edition in force**
 before the values are relied on (RFC 0007, open question 1). An oracle runs before any review by a model.
 Mechanism: Guide §6, "Review by samples" (the switching rules are set in the Extended Framework; the cost of
-review is recorded apart). Source: RFC 0007, Impact; registry `valori_indicativi.campionamento` and
-`valori_indicativi.revisione_max`.
+review is recorded apart). Source: decision D22 (Scope Management register, CR-033); RFC 0007, Impact. The registry carries the same values.
 
 ### Machine hour of the local engine
 
@@ -273,7 +272,7 @@ that respect the limit, or the task goes back to the fallback.
 | Needs, answers and observations on a mock-up in Discovery, T01-T03 (User Persona) | 4,000 words |
 
 The qualification threshold of each task is "to be set before the test": there is no suggested value.
-Source: role-profiles registry 0.12.0 (candidate bd21d9a), `_seniority/motori-locali.json` 0.2.0.
+Source: role-profiles registry 0.12.0 (candidate 0a6d51b), `_seniority/motori-locali.json` 0.2.0.
 
 ## Open points
 
