@@ -14,14 +14,13 @@ release states the version of the Eiraman Guide it is written against.
 
 ## [0.4.0] - 2026-11-28
 
-Written against: The Eiraman Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008), for the whole release. Local candidate,
-not released.
+Written against: The Eiraman Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008), for the whole release.
 Scope: Change Requests CR-033 (decisions D11-D23, principles PR-11 and PR-12) and CR-041 (work package WP-41B:
 alignment to the final text of the Guide rc.7; decisions D-041-H and D-041-I). Version bump: MINOR, new Guidance
 values and a new arm of the bench are added; one suggested value is replaced (VERSIONING §2.1). The pages stay
 Guidance: they add no obligation.
 
-Depends on: The Eiraman Guide 1.0.0-rc.7 and role-profiles 0.12.0 (candidate `0a6d51b`; map
+Depends on: The Eiraman Guide 1.0.0-rc.7 and role-profiles 0.12.0 (`ba1b92e`; map
 `_seniority/seniority.json` 0.5.2, local engines `motori-locali.json` 0.2.0, dialect `wire.json` 0.5.2), which
 carry the same values in the field `valori_indicativi`. Status: not measured (Guide §15).
 
