@@ -14,14 +14,16 @@ release states the version of the Eiraman Guide it is written against.
 
 ## [0.4.0] - 2026-11-27
 
-Written against: Eiraman Guide 1.0.0-rc.7 (local candidate, RFC 0007), for the whole release. Local candidate,
+Written against: The Eiraman Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008), for the whole release. Local candidate,
 not released.
-Scope: Change Request CR-033 (decisions D11-D23, principles PR-11 and PR-12). Version bump: MINOR, new Guidance
+Scope: Change Requests CR-033 (decisions D11-D23, principles PR-11 and PR-12) and CR-041 (work package WP-41B:
+alignment to the final text of the Guide rc.7; decisions D-041-H and D-041-I). Version bump: MINOR, new Guidance
 values and a new arm of the bench are added; one suggested value is replaced (VERSIONING §2.1). The pages stay
 Guidance: they add no obligation.
 
-Depends on: Guide 1.0.0-rc.7 (candidate) and role-profiles 0.12.0 (map `_seniority/seniority.json` 0.3.0) of the Digital Seniority map (candidate),
-which carry the same values in the field `valori_indicativi`.
+Depends on: The Eiraman Guide 1.0.0-rc.7 and role-profiles 0.12.0 (candidate `bd21d9a`; map
+`_seniority/seniority.json` 0.5.1, local engines `motori-locali.json` 0.2.0, dialect `wire.json` 0.5.2), which
+carry the same values in the field `valori_indicativi`. Status: not measured (Guide §15).
 
 ### Added
 
@@ -51,9 +53,32 @@ which carry the same values in the field `valori_indicativi`.
   campaign); new section "Qualification of Eiraman Wire"; in "Status of the bench", the feasibility test of 27
   November 2026 with its limit (3 samples, 24 questions, 4 pilots; not a measure of the bench); two open points.
 
+- `guidance/VALUES.md`, new values left to Guidance by RFC 0007 or RFC 0008 or carried by the registry candidate,
+  each with its source: Wire cap of 2,400 characters for the field `IN` (`wire.json` 0.5.2); context threshold of
+  the AI Coordinator, 150,000 tokens (`passo.py` 0.8.4); questions to the Human Manager, no value for the round
+  and 5 per message by default (`passo.py` 0.8.4); a note that the values are context for the AI Manager and not
+  limits on it (D-041-H); open point on values with no suggestion.
+- `guidance/BENCH.md`: new section "Informal pilots of the candidate kit, 27 and 28 November 2026", with the
+  facts recorded for pilots 3 to 8 and A2 (informal runs on candidates of the kit, not a campaign), the K1 judge
+  results of pilots 4, 7 and 8, and the single comparison of pilot 7 (about 33 USD, score 5.7) with the baseline
+  pair (about 1.6 USD, score 6.2), declared as one run and contrary evidence (source: registry 0.12.0
+  changelog, "What is not measured"; RFC 0008, Acceptance evidence). Status of the bench "not measured" for rc.7;
+  two open points (model of the AI Manager in the campaign; the comparison is a single run).
+
 ### Changed
 
-- `guidance/VALUES.md`: "Written against" moves to Guide 1.0.0-rc.7 (local candidate). Version 0.4.0.
+- `guidance/VALUES.md`, "Promotion" and "Cost of errors": the choices that RFC 0008 gives to the AI Manager
+  (promotion for depth and capability, raising the level of a role) are no longer written as choices of the AI
+  Coordinator; the cap and the threshold are context of the first law, not limits on the AI Manager (D-041-H).
+- `guidance/VALUES.md` and `guidance/BENCH.md`: references to the principles PR-11 and PR-12 of the project of
+  the method are replaced by the Guide sections (§2 "Four differences between people and machines", §7), because
+  the Guide does not cite them; every Guide section and label cited in the two pages was checked against the
+  text of rc.7 and exists.
+- `guidance/BENCH.md`, arm D: the Interpreter becomes the AI Manager, and D is the configuration of RFC 0007
+  and RFC 0008; arm A of H8 stays rc.6 with registry 0.11.1.
+- `guidance/VALUES.md`, "Local engine": two dense engines are listed in the registry only as test arms of the
+  bench, at SD2.
+- `guidance/VALUES.md`: "Written against" moves to The Eiraman Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008). Version 0.4.0.
 - `guidance/VALUES.md`, fallback row: the suggested value is now "the level of the role" (Guide §7.1), not SD3
   with the SD4 exception. Decision D4 is replaced by CR-033.
 - `guidance/VALUES.md`, "Local engine": by D16 the qualified local engine is a configuration of SD1 (SD2 only
@@ -62,7 +87,7 @@ which carry the same values in the field `valori_indicativi`.
 - `guidance/VALUES.md`, "Open points": the points on the qualification thresholds are merged with the new
   ones; the share of tasks outside the catalogue is joined by the cost of errors and the promotion rate as
   evidence for revising the values.
-- `guidance/BENCH.md`: "Written against" moves to Guide 1.0.0-rc.7 (local candidate). Version 0.4.0.
+- `guidance/BENCH.md`: "Written against" moves to The Eiraman Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008). Version 0.4.0.
 - `guidance/BENCH.md`, "The baseline today": "high tier" and "middle tier" become "most capable model" and
   "middle model", because the role tiers of §7 are now a pyramid.
 - `guidance/BENCH.md`, "Open points": the baseline tiers become baseline models; the note that D is not yet

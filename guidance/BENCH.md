@@ -5,7 +5,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Guidance for the test bench
 
-Version 0.4.0. Written against: Eiraman Guide 1.0.0-rc.7 (local candidate, RFC 0007, not released). Status: **draft**, proposed by the Steward until the working
+Version 0.4.0. Written against: The Eiraman Guide 1.0.0-rc.7 (release candidate; RFC 0007 and RFC 0008, not
+measured). Status: **draft**, proposed by the Steward until the working
 groups that own these values are formed. This page is **not measured**: no measurement campaign has been
 completed (see [Status of the bench](#status-of-the-bench)).
 
@@ -27,6 +28,7 @@ measurement never sees them. This page describes the parameters, not the content
 - [The baseline today](#the-baseline-today)
 - [Configurations compared](#configurations-compared)
 - [Test applications](#test-applications)
+- [Informal pilots of the candidate kit](#informal-pilots-of-the-candidate-kit-27-and-28-november-2026)
 - [Cycles of an application](#cycles-of-an-application)
 - [Roles on the bench](#roles-on-the-bench)
 - [Indicators](#indicators)
@@ -82,10 +84,12 @@ All configurations receive the same request and talk with the same simulated Hum
 | **CE−x** | Eiraman without one rule | As CE, with a single mechanism removed; it is the test of the first half of [Consequences](#consequences) |
 | **CE′** | Previous version | The last measured version |
 | **CB×n** | The pair at equal spend | The pair starts again until it has used the budget of CE |
-| **D** | Configuration of RFC 0007 | CE with the Digital Seniority pyramid (the base does most of the work on small engines with low reasoning), the Interpreter as the only channel to the Human Manager, review by samples, promotion as a rare exception and Eiraman Wire for the messages between agents (local candidate, not released) |
+| **D** | Configuration of Guide 1.0.0-rc.7 (RFC 0007 and RFC 0008) | CE with the Digital Seniority pyramid (the base does most of the work on small engines with low reasoning), the AI Manager as the only channel to the Human Manager and bound only by its four laws, review by samples, promotion as a rare exception, Discovery and Design as iterations and Eiraman Wire for the messages between agents (release candidate, not measured) |
 
-Arm D is compared with arm A, which is CE′ for this campaign (rc.6 with registry 0.11.1), and with CB. It needs the
-same pilots, models and repetitions. Source: design document of the bench, "Che cosa si confronta"; CR-033 (RFC 0007) for D.
+Arm D is compared with arm A, which is CE′ for this campaign (Guide rc.6 with registry 0.11.1), and with CB. It
+needs the same pilots, models and repetitions. The primary indicator is the cost to reach the right application
+(R3); the Guide indicator is external failure (X1). Source: design document of the bench, "Che cosa si
+confronta"; RFC 0007, Acceptance evidence, for the arms; RFC 0008 for the content of D.
 
 ## Test applications
 
@@ -124,6 +128,42 @@ Sources: Test Board of the bench (index of pilots, 27 November 2026); launch pro
 (section on closing the cycle and on the test, update of 27 November 2026, CR-027, which is more recent than
 the Test Board and prevails on A1, A3, A5 and A6); design document of the bench (sections on why the bench
 restarts, on the requests and on the calibration); working copy of specification 0.3, §12, rule B3.
+
+## Informal pilots of the candidate kit, 27 and 28 November 2026
+
+These are informal runs of Eiraman on candidates of the kit, started from the session that maintains the method.
+They are **not a campaign**: no hypothesis was recorded before them, there are no repetitions and no confidence
+interval, they did not follow the launch procedure of the bench (see [Isolation and
+contamination](#isolation-and-contamination)), and their results are not in the indicators. They are kept as
+evidence of use, to show what the kit did and what was corrected. The facts below are those that the registry
+changelogs and the register of the project record; where a pilot has no recorded fact, none is given.
+
+| Pilot | Configuration and what was recorded |
+|---|---|
+| **3** (A1 Sportello, informative mode) | Interpreter as main session on Opus with low reasoning, AI Coordinator on Haiku with low reasoning in a separate session. Worked: Wire messages between the two sessions, literal quotations, prohibitions in the `NEVER` fields, the Security Officer gate on Sonnet, recovery from stalls. Did not work: the work order to the Security Officer was in Italian prose; work packages and runs were missing from the View; security questions reached the Human Manager in informative mode. The profile of the AI Coordinator (about 21,000 words) did not fit a single reading: 35% of it was read |
+| **4** | Kit corrected after pilot 3. The K1 judge found real gaps in the first iteration; its judgement was negative. Review of the pilot led to the registry 0.15.0 corrections |
+| **5** | The AI Coordinator wrote to the session of the bench, and stopped at step 0 when the environment denied a command that included a file it was told not to touch. Corrections: control of messages only for the Coordinator's session, recipient checked, count of questions, restart in a turn opened by the Human Manager |
+| **6** | The context of the AI Coordinator grew beyond the threshold then in force (90,000 tokens). Corrections: approvals and cost reviews leave the AI Coordinator (D26); the threshold set at 150,000 tokens |
+| **7** (A1 Sportello) | Discovery: 33 runs and about 16.7 euro, of which 12% on exploration, 63% governance and 25% controls; three formal negative K1 judgements; two correction rounds that did not change the product, one of which lost a decision of the Human Manager; three times an agent lacked inputs. The AI Manager refused a restart and raised the context threshold to 250,000 by itself. Design: about 1.4 dollars in about 5 minutes, with two roles on Haiku and R2. The acceptance test found four blocking defects, all functions missing from the backlog (replacing the demo data with real ones, deleting somebody else's booking, managing colleagues, unlocking); no role in Design dealt with security and data, the proof of concept was on paper and the backlog had no acceptance criteria a user could verify |
+| **8** | The K1 criteria asked for group Decisions with their door and cost of undoing and for a Delphi consensus, which the group no longer takes; the judge's first-iteration findings were real gaps. The developer made a second round with no output because the order did not say what was missing; construction stopped because a package phase had a name the tool did not recognise |
+| **A2** (Riconcilia) | Run with the AI Manager on Opus at high reasoning, the configuration kept for the release candidate. No other result is recorded in the sources of this page |
+
+Across pilots 4, 7 and 8 the K1 judge gave 6 judgements, all negative, at about 0.6 dollars each. The rules
+changed after them (CR-035 to CR-040) are in the Guide rc.7 and in registry 0.12.0 (candidate); **CR-039 and
+CR-040 (the judge on the substance, complete Design, a real proof of concept, tests from the acceptance
+criteria) have not been tried in a real pilot.**
+
+**The single comparison.** Pilot 7 was compared once with the baseline pair of §15 on the same request. Pilot 7
+cost about **33 USD** and scored **5.7**; the pair cost about **1.6 USD** and scored **6.2**: a similar result at
+about one twentieth of the cost. It is one run of each, not a campaign with hypotheses recorded before it; the
+scale of the score and the conditions of the pair run are not recorded in the sources of this page. It does
+not trigger the obligations of Guide §15, "Measuring the method", and the candidate stays "not measured". It
+is an indication to be measured in a declared campaign, and it is stated here because it is contrary evidence
+to the method.
+
+Sources: role-profiles registry 0.12.0 (candidate), `CHANGELOG.md` (Known gaps, What is not measured) and the
+changelogs of `controllore` and `governo/manager-ai`; RFC 0008, Acceptance evidence; register of Change
+Requests CR-033 and CR-037 to CR-041 of the project of the method.
 
 ## Cycles of an application
 
@@ -256,12 +296,12 @@ communicated, so a configuration is not rewarded for questioning the Human Manag
 
 **Arm D.** The primary indicator stays R3. External failure (X1) guides the reading of D: a lower cost with
 more defects after closure is not an improvement. The other new indicators explain where the cost goes
-(tokens re-read, share of work by level, promotions, sampling, review). Guide §7 takes time out of the choices
-of Digital Seniority (PR-11); the bench keeps time (T1, and its part in R3) because it measures what the
+(tokens re-read, share of work by level, promotions, sampling, review). Guide §2 and §7 take time out of the choices
+of Digital Seniority (agents' time is not people's time); the bench keeps time (T1, and its part in R3) because it measures what the
 Human Manager waits for.
 
 Sources: design document of the bench (section on indicators, with the main indicators and the note on
-questions); CR-033 (RFC 0007) for the indicators of arm D; working copy of specification 0.3, §12, rule B5 and rule B12 (governance share in real projects).
+questions); RFC 0007 and RFC 0008 for the indicators of arm D; working copy of specification 0.3, §12, rule B5 and rule B12 (governance share in real projects).
 
 ## Qualification of Eiraman Wire
 
@@ -353,13 +393,13 @@ campaign as they were drawn:
 | H5 | The cost of governance stays below 30% | Threshold | C4 | none | CE |
 | H6 | At equal spend, Eiraman gets more accepted than the pair that repeats | Improves | A1 | none | CE against CB×n |
 | H7 | The new version does not get worse than the previous one | Does not get worse | A1 | Margin: 5 points | CE against CE′ |
-| H8 | The configuration of RFC 0007 reaches the right application at a lower cost | Improves | R3 | R3 of D lower than that of A (CE′, rc.6) by at least **50%**; external failure (X1) not increased | D against CE′ |
+| H8 | The configuration of Guide rc.7 (RFC 0007 and RFC 0008) reaches the right application at a lower cost | Improves | R3 | R3 of D lower than that of A (CE′, rc.6) by at least **50%**; external failure (X1) not increased | D against CE′ |
 
 If a hypothesis is not demonstrated its outcome is reported and nothing else is drawn from it. The pair is
 indicated as the cheaper choice only under the conditions of [What counts as the same result](#what-counts-as-the-same-result).
 These hypotheses were drawn up before any campaign and have not been run as a campaign. H8 is **to be
 recorded before the campaign** with its margin on X1, its number of repetitions and its models; until then it
-is a proposal (CR-033). Arm A of H8 is CE′, the version of rc.6 with registry 0.11.1.
+is a proposal (CR-033, CR-041). Arm A of H8 is CE′, the version of rc.6 with registry 0.11.1.
 
 Source: design document of the bench (section on the hypotheses of the first campaign); working copy of
 specification 0.3, §12, rule B8.
@@ -447,7 +487,7 @@ third item).
 
 ## Status of the bench
 
-As of 27 November 2026 **no campaign has been completed**: only cycle 1 of some pilots has been run, with no
+As of 28 November 2026 **no campaign has been completed**: only cycle 1 of some pilots has been run, with no
 repetitions. The round prepared for candidate rc.5 (`ce10`: four pilots, A1, A3, A5 and A6, on Eiraman only)
 has been **prepared and not launched**; its folders matched their fingerprints at the check of that day, and
 launching needs the conditions listed in [Isolation and contamination](#isolation-and-contamination). Rounds
@@ -456,8 +496,10 @@ already run: the baseline in six runs (`cb-a1-002`, `cb-a2-002`, `cb-a3-002`, `c
 the three kit versions, not for the third); and Eiraman with the Security Officer in blocking mode on A1-A6,
 where a delivery of cycle 1 is archived only for A1, A2 and A3 (second runs) and for A4, A5 and A6 only the
 register of the simulated Manager is kept (with the tokens at the stop for A4). The four informal pilots of the morning of 27 November are not valid as a
-measure. Guide 1.0.0-rc.6 declares itself "not measured" in its status (§15, "Measuring the method"); the candidate rc.7 and
-this page are not measured either.
+measure. Guide 1.0.0-rc.6 declares itself "not measured" in its status (§15, "Measuring the method"); the
+Guide 1.0.0-rc.7 with registry 0.12.0 and this page are **not measured** either. As of 28 November 2026 the
+only comparison is the informal one described in [Informal pilots of the candidate
+kit](#informal-pilots-of-the-candidate-kit-27-and-28-november-2026); it is not a campaign.
 
 **Feasibility test of 27 November 2026 (Eiraman Wire 0.1 and use of tokens).** It is a feasibility test, not a
 measure of the bench: **3 samples, 24 questions and 4 pilot runs**, with no repetitions and no confidence
@@ -499,7 +541,11 @@ of the prepared round; design document of the bench (state).
   levels is not yet set: the sources name the models, not the levels. In the pyramid of RFC 0007 the base runs on
   small engines, so the baseline pair is not a level of it.
 - **Arm D is not yet recorded.** H8 (margin on external failure, repetitions, models) and the qualification
-  thresholds of Wire are to be fixed before the campaign.
+  thresholds of Wire are to be fixed before the campaign. The campaign has to say which model the AI Manager
+  runs on (Opus at high reasoning in the pilots; the registry map keeps another configuration as an
+  alternative to measure).
+- **The comparison of pilot 7 with the pair is a single run.** It points to a much lower cost for the pair and
+  has to be tested with repetitions before anything is drawn from it.
 - **Time ceiling: 60 or 120 minutes per cycle.** See [Limits of time and cost](#limits-of-time-and-cost).
 - **JavaScript: rule for A3 against rule for A6.** The tool that opens pages for the testers does not run
   JavaScript, which suspends the test of A3. The IT rules of the pilots do not say whether a product may use
