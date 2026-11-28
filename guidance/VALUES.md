@@ -272,7 +272,7 @@ that respect the limit, or the task goes back to the fallback.
 | Needs, answers and observations on a mock-up in Discovery, T01-T03 (User Persona) | 4,000 words |
 
 The qualification threshold of each task is "to be set before the test": there is no suggested value.
-Source: role-profiles registry 0.12.0 (candidate 0a6d51b), `_seniority/motori-locali.json` 0.2.0.
+Source: role-profiles registry 0.12.0 (`ba1b92e`), `_seniority/motori-locali.json` 0.2.0.
 
 ## Open points
 
